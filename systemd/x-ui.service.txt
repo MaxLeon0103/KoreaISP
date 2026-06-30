@@ -1,0 +1,38 @@
+# /etc/systemd/system/x-ui.service
+[Unit]
+Description=x-ui Service
+After=network.target
+Wants=network.target
+
+[Service]
+EnvironmentFile=-/etc/default/x-ui
+Environment="XRAY_VMESS_AEAD_FORCED=false"
+Type=simple
+WorkingDirectory=/usr/local/x-ui/
+ExecStart=/usr/local/x-ui/x-ui
+ExecReload=/bin/kill -USR1 $MAINPID
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/x-ui.service.d/10-resource-guard.conf
+[Service]
+MemoryAccounting=true
+CPUAccounting=true
+MemoryMax=150M
+CPUQuota=80%
+TasksMax=100
+OOMScoreAdjust=-100
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=

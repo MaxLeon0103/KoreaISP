@@ -1,0 +1,46 @@
+# /etc/systemd/system/kr-single-primary-watchdog.service
+[Unit]
+Description=KR single-primary VPN watchdog
+After=network-online.target x-ui.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/kr-vpn
+ExecStart=/usr/bin/python3 /root/kr-vpn/bin/kr_single_primary_watchdog.py
+Restart=always
+RestartSec=10
+Environment=KR_WD_INTERVAL=45
+Environment=KR_WD_FAIL_THRESHOLD=2
+Environment=KR_WD_DEPLOY_TIMEOUT=720
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/kr-single-primary-watchdog.service.d/10-resource-guard.conf
+[Service]
+Restart=always
+RestartSec=45
+MemoryAccounting=true
+CPUAccounting=true
+MemoryMax=55M
+CPUQuota=25%
+TasksMax=35
+Nice=10
+IOSchedulingClass=idle
+OOMPolicy=stop
+OOMScoreAdjust=100
+Environment=KR_WD_INTERVAL=90
+Environment=KR_WD_FAIL_THRESHOLD=2
+Environment=KR_WD_DEPLOY_TIMEOUT=300
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=

@@ -1,0 +1,26 @@
+# Runtime / secrets
+*.log
+*.pid
+*.pyc
+__pycache__/
+state/
+logs/
+backups/
+*.bak*
+*.pre-*
+auth.txt
+.env
+.env.*
+*.key
+*.pem
+*.crt
+*.db
+*.sqlite*
+entry_quality_cache.json
+entry_prescreen_report.json
+entry_allowlist.json
+
+# Local tooling
+.DS_Store
+.vscode/
+.idea/

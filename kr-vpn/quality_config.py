@@ -1,0 +1,7 @@
+# copied from 151 JP current bot
+IPREGISTRY_KEY = '<IPREGISTRY_KEY>'
+PROXYCHECK_API_KEY = '<PROXYCHECK_API_KEY>'
+IPDATA_API_KEYS = ['e01a14afec2dc32866445c90ee6efb209540c673a3dad9097d24ec7a', '17c5427905fc2ce98f594a8e08448d1a0b6ddfa36c62c64025816bc4', 'a6384fd15bccf51c1f8b1f70dcd9ae82a4583b821a996103f2007cf2']
+MAX_RISK_SCORE = 19
+ALLOWED_PROXY_TYPES = {'Residential', 'Wireless', 'Business'}
+BLOCKED_PROXY_TYPES = {'OpenVPN', 'HighFraud', 'Tor', 'VPN', 'Datacenter', 'Proxy'}

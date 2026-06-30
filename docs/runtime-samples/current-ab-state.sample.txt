@@ -1,0 +1,84 @@
+---A---
+{
+  "slot": "A",
+  "port": 1080,
+  "entry_ip": "114.206.223.158",
+  "source": "omgvpn_siheung_skbb",
+  "candidate_speed": 0,
+  "candidate_ping": 26,
+  "tun_ip": "10.211.1.113",
+  "final_ip": "114.206.223.158",
+  "code204": "204",
+  "ip_meta": {
+    "status": "success",
+    "country": "South Korea",
+    "countryCode": "KR",
+    "regionName": "Seoul",
+    "city": "Gangnam-gu",
+    "isp": "SK Broadband Co Ltd",
+    "as": "AS9318 SK Broadband Co Ltd",
+    "proxy": false,
+    "hosting": false,
+    "query": "114.206.223.158"
+  },
+  "final_quality": {
+    "risk_score": 0,
+    "proxy_type": "Wireless",
+    "proxy_status": "no",
+    "ipr_lookup_ok": false,
+    "ipr_vpn": null,
+    "ipr_proxy": null,
+    "ipr_anonymous": null,
+    "ipr_tor": null,
+    "ipr_tor_exit": null,
+    "ipr_relay": null,
+    "ipr_cloud": null,
+    "ipr_conn_type": null,
+    "ipdata_lookup_ok": true,
+    "ipdata_threats": 0
+  },
+  "quality_reason": "ok",
+  "quality_ok": true
+}
+---B---
+{
+  "slot": "B",
+  "port": 1090,
+  "entry_ip": "211.187.180.129",
+  "source": "omgvpn_siheung_skbb",
+  "candidate_speed": 0,
+  "candidate_ping": 34,
+  "tun_ip": "10.211.1.145",
+  "final_ip": "211.187.180.17",
+  "code204": "204",
+  "ip_meta": {
+    "status": "success",
+    "country": "South Korea",
+    "countryCode": "KR",
+    "regionName": "Seoul",
+    "city": "Gangseo-gu",
+    "isp": "SK Broadband Co Ltd",
+    "as": "AS9318 SK Broadband Co Ltd",
+    "proxy": false,
+    "hosting": false,
+    "query": "211.187.180.17"
+  },
+  "final_quality": {
+    "risk_score": 0,
+    "proxy_type": "Residential",
+    "proxy_status": "no",
+    "ipr_lookup_ok": false,
+    "ipr_vpn": null,
+    "ipr_proxy": null,
+    "ipr_anonymous": null,
+    "ipr_tor": null,
+    "ipr_tor_exit": null,
+    "ipr_relay": null,
+    "ipr_cloud": null,
+    "ipr_conn_type": null,
+    "ipdata_lookup_ok": true,
+    "ipdata_threats": 0
+  },
+  "quality_reason": "ok",
+  "quality_ok": true
+}

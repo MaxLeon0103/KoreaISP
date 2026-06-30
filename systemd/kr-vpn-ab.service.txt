@@ -1,0 +1,37 @@
+# /etc/systemd/system/kr-vpn-ab.service
+[Unit]
+Description=KR VPN A/B landing socks
+After=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 /root/kr-vpn/bin/kr_host_manager.py start
+ExecStop=/usr/bin/python3 /root/kr-vpn/bin/kr_host_manager.py stop
+TimeoutStartSec=180
+WorkingDirectory=/root/kr-vpn
+
+[Install]
+WantedBy=multi-user.target
+
+# /etc/systemd/system/kr-vpn-ab.service.d/10-resource-guard.conf
+[Service]
+MemoryAccounting=true
+CPUAccounting=true
+MemoryMax=160M
+CPUQuota=80%
+TasksMax=80
+TimeoutStartSec=150
+Nice=5
+OOMPolicy=stop
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=

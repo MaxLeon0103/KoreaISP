@@ -1,0 +1,34 @@
+# /etc/systemd/system/kr-tg-bot-v1.service
+[Unit]
+Description=KR TG Bot v1 lightweight shell
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/bin/bash /root/kr-bot-v1/kr_tg_bot_light.sh
+Restart=always
+RestartSec=15
+WorkingDirectory=/root/kr-bot-v1
+MemoryAccounting=true
+CPUAccounting=true
+MemoryMax=45M
+CPUQuota=20%
+TasksMax=25
+Nice=12
+IOSchedulingClass=idle
+OOMPolicy=stop
+OOMScoreAdjust=500
+
+[Install]
+WantedBy=multi-user.target
+
+# /run/systemd/system/service.d/zzz-lxc-service.conf
+[Service]
+ProcSubset=all
+ProtectProc=default
+ProtectControlGroups=no
+ProtectKernelTunables=no
+NoNewPrivileges=no
+LoadCredential=
+PrivateNetwork=no
+ImportCredential=
